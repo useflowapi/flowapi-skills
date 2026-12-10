@@ -29,7 +29,7 @@ Always follow this order so the user sees the exact USD price before spending ba
 3. **Upload local reference files if needed (optional):**
    - MCP: `upload_file` (`filename`, `media_type`, `data_base64`; up to 20 MB; PNG, JPEG, WEBP, MP4, MP3, WAV; stored 24 hours).
    - REST: `POST https://useflowapi.com/v1/files` (`multipart/form-data`, field `file`).
-   - `POST /v1/files` returns `id` (for example `"file_…"`). Pass that returned `id` as `input.references[].file_id`: `[{ "role": "image", "file_id": "file_…" }]` (or use a public HTTPS `url`).
+   - `POST /v1/files` returns `id` (for example `"file_…"`). Pass that returned `id` as `input.references[].file_id`: `[{ "role": "reference_image", "file_id": "file_…" }]` (or use a public HTTPS `url`).
 4. **Submit the generation:**
    - MCP: `generate` (automatically attaches an `Idempotency-Key` and waits up to 40s for completion).
    - REST: `POST https://useflowapi.com/v1/generations` with required `Idempotency-Key` header (up to 255 printable ASCII chars). Reuse the same `Idempotency-Key` when retrying a timeout or `429`/`503` so the job is never charged twice.
