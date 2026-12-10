@@ -40,19 +40,29 @@ Copy the `skills/useflowapi/` folder (containing `SKILL.md`) into your client's 
 
 Pairing this skill with the MCP server lets your agent call `list_models`, `quote`, `generate`, `get_job`, `get_balance`, and `upload_file` directly without writing shell commands.
 
-### Option A: Remote Streamable HTTP (no install)
+### Option A: Remote Streamable HTTP (Recommended · zero install)
+
+Works directly in Claude Code, Cursor, Codex, Antigravity, and OpenClaw with no npm or local build step:
 
 - Endpoint: `https://useflowapi.com/mcp`
 - Header: `Authorization: Bearer $FLOWAPI_API_KEY`
 
-### Option B: Local stdio via `npx`
+### Option B: Local stdio (Self-built from GitHub for all 10 tools or stdio-only clients)
+
+If your client only supports local stdio or you need the extra `list_jobs`, `cancel_job`, and `get_usage` tools, clone and build the open-source stdio server from https://github.com/useflowapi/flowapi-mcp-server:
+
+```bash
+git clone https://github.com/useflowapi/flowapi-mcp-server.git && cd flowapi-mcp-server && npm install && npm run build
+```
+
+Then register the built `dist/cli.js` in your `mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "useflowapi": {
-      "command": "npx",
-      "args": ["-y", "@useflowapi/mcp-server"],
+      "command": "node",
+      "args": ["/path/to/flowapi-mcp-server/dist/cli.js"],
       "env": {
         "FLOWAPI_API_KEY": "flow_sk_test_..."
       }

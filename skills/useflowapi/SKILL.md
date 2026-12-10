@@ -12,7 +12,7 @@ https://useflowapi.com/mcp?utm_source=github&utm_medium=skill&utm_campaign=b2d-m
 
 ## Transport choice
 
-1. **Use MCP tools first** when the FlowAPI MCP server is connected (either remote Streamable HTTP at `https://useflowapi.com/mcp` or local stdio via `npx -y @useflowapi/mcp-server`).
+1. **Use MCP tools first** when the FlowAPI MCP server is connected — prefer the zero-install remote Streamable HTTP server at `https://useflowapi.com/mcp` (recommended), or the self-built local stdio server from `https://github.com/useflowapi/flowapi-mcp-server` if you need all 10 tools or stdio-only transport.
 2. **Fall back to `/v1` REST** with `curl` or `fetch` when no MCP server is configured. Read the key from `$FLOWAPI_API_KEY` (or `$FLOWAPI_KEY` if set). Never print, echo, or commit the key.
 
 ## Standard workflow
